@@ -1,92 +1,332 @@
-<!doctype html>
-<html lang="hi">
+
+<!DOCTYPE html>
+<html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#030b18">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+
+<link rel="manifest" href="./manifest.webmanifest">
+
 <title>Calculator</title>
+
 <style>
-:root{--blue:#168dff;--cyan:#43dfff;--bg:#030b18;--panel:#071a30}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 30%,#0b2d50 0,#030b18 62%);color:#eef8ff;font-family:system-ui,Arial,sans-serif;min-height:100vh;display:flex;justify-content:center}
-.app{width:min(100%,470px);min-height:100dvh;padding:18px 17px 24px;display:flex;flex-direction:column}
-header{display:flex;align-items:center;justify-content:space-between;padding:12px 4px 22px}h1{font-size:24px;margin:0;font-weight:650;letter-spacing:.3px}.sub{font-size:11px;color:#7ea9ca;margin-top:3px}
-.iconbtn{border:1px solid #164e7b;background:#0a2340;color:#bfeaff;border-radius:15px;width:45px;height:45px;font-size:20px}
-.display{height:175px;border:1px solid #1679c9;border-radius:25px;background:linear-gradient(160deg,#061a31,#082b4a);box-shadow:inset 0 0 28px #0b6eb355,0 8px 35px #007bff22;position:relative;overflow:hidden;display:flex;align-items:flex-end;justify-content:flex-end;padding:24px;margin-bottom:20px}
-.display:before,.display:after{content:"";position:absolute;left:-20%;width:140%;height:45px;border-radius:50%;border-top:3px solid #54dcff;filter:drop-shadow(0 0 9px #159bff);opacity:.65;animation:wave 5s ease-in-out infinite alternate;top:42%}
-.display:after{top:54%;border-color:#168dff;animation-duration:7s;animation-direction:alternate-reverse}
-@keyframes wave{from{transform:translateX(-5%) rotate(-4deg) scaleY(.7)}to{transform:translateX(5%) rotate(4deg) scaleY(1.4)}}
-#screen{font-size:42px;max-width:100%;overflow:hidden;white-space:nowrap;text-shadow:0 0 14px #43baff;z-index:1}
-.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.key{height:69px;border-radius:20px;border:1px solid #1768a0;background:linear-gradient(145deg,#0b3154,#06182d);color:#eafaff;font-size:25px;box-shadow:inset 0 1px 10px #36aaff22,0 5px 12px #0008;position:relative;overflow:hidden;touch-action:manipulation}
-.key.op{color:#62dfff;background:linear-gradient(145deg,#0d4770,#08233c)}.key:active{transform:scale(.96);box-shadow:inset 0 0 22px #39caff88}
-.key.equal{grid-column:span 4;height:68px;font-size:31px;background:linear-gradient(110deg,#075b9a,#0a9ee7);border-color:#57dfff}
-.ripple{position:absolute;border-radius:50%;background:#83eaff88;transform:scale(0);animation:ripple .65s ease-out;pointer-events:none}
-@keyframes ripple{to{transform:scale(4);opacity:0}}
-.note{margin-top:auto;text-align:center;color:#648aa8;font-size:11px;padding:20px 0 0}
-.hidden{display:none!important}
-.vault{display:flex;flex-direction:column;gap:15px}.vaulttop{display:flex;justify-content:space-between;align-items:center}.vaulttop h2{margin:0;font-size:23px}.pill{border:1px solid #145b8b;background:#092744;color:#bceaff;border-radius:30px;padding:9px 13px}
-.actions{display:flex;gap:9px;flex-wrap:wrap}.action{background:#0a3153;color:#e8f8ff;border:1px solid #1678b5;border-radius:13px;padding:12px 14px;font-size:14px}.items{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.item{background:#061a2c;border:1px solid #164c73;border-radius:13px;overflow:hidden;position:relative;min-height:105px}.item img,.item video{width:100%;height:115px;object-fit:cover;display:block}.item .fname{font-size:10px;padding:5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#c5eaff}.del{position:absolute;right:4px;top:4px;border:0;background:#001b;color:white;border-radius:8px;padding:4px 7px}
-.status{font-size:12px;color:#83b8d9;min-height:18px}.empty{border:1px dashed #1d5a82;border-radius:18px;padding:35px 12px;text-align:center;color:#81a9c5}
-.overlay{position:fixed;inset:0;background:#000b;display:flex;align-items:center;justify-content:center;padding:18px;z-index:5}.modal{width:min(100%,390px);background:#071b30;border:1px solid #1878b4;border-radius:22px;padding:20px;box-shadow:0 20px 60px #000b}.modal h3{margin:0 0 8px}.modal p{font-size:13px;color:#a4c4dc;line-height:1.5}.modal input{width:100%;padding:14px;border-radius:12px;background:#031020;color:white;border:1px solid #24618a;font-size:18px;letter-spacing:4px;margin:8px 0 12px}.modal button{margin:4px 4px 0 0}.warning{color:#ffcc83!important}
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ min-height:100vh;
+ background:radial-gradient(ellipse,#0b2d50,#020914);
+ color:white;
+ font-family:Arial,sans-serif;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+}
+
+.app{
+ width:100%;
+ max-width:430px;
+ padding:20px;
+}
+
+header{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ margin-bottom:25px;
+}
+
+h1{font-size:28px}
+
+#screen{
+ height:170px;
+ background:linear-gradient(150deg,#082c49,#031323);
+ border:1px solid #168dff;
+ border-radius:28px;
+ display:flex;
+ align-items:flex-end;
+ justify-content:flex-end;
+ padding:22px;
+ font-size:42px;
+ margin-bottom:22px;
+ overflow:hidden;
+ position:relative;
+ box-shadow:inset 0 0 30px #168dff33;
+}
+
+#screen:before,#screen:after{
+ content:"";
+ position:absolute;
+ left:-20%;
+ width:140%;
+ height:45px;
+ border-top:4px solid #42dfff;
+ border-radius:50%;
+ top:40%;
+ animation:wave 4s infinite alternate ease-in-out;
+ pointer-events:none;
+}
+
+#screen:after{
+ top:55%;
+ border-color:#168dff;
+ animation-duration:6s;
+}
+
+@keyframes wave{
+ from{transform:translateX(-5%) rotate(-5deg)}
+ to{transform:translateX(5%) rotate(5deg)}
+}
+
+#display{
+ z-index:1;
+ max-width:100%;
+ overflow:hidden;
+}
+
+.keys{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:12px;
+}
+
+button{
+ height:68px;
+ border-radius:20px;
+ border:1px solid #1768a0;
+ background:linear-gradient(145deg,#0b3154,#06182d);
+ color:#eafaff;
+ font-size:25px;
+ box-shadow:0 5px 15px #0005;
+ position:relative;
+ overflow:hidden;
+ touch-action:manipulation;
+}
+
+button:active{transform:scale(.94)}
+
+.op{color:#55dfff}
+
+.equal{
+ grid-column:span 4;
+ background:linear-gradient(110deg,#075b9a,#0a9ee7);
+}
+
+.ripple{
+ position:absolute;
+ border-radius:50%;
+ background:#83eaff88;
+ transform:scale(0);
+ animation:ripple .7s ease-out;
+ pointer-events:none;
+}
+
+@keyframes ripple{
+ to{transform:scale(4);opacity:0}
+}
+
+#vault{display:none}
+
+.vaulthead{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+}
+
+.action{
+ height:auto;
+ padding:13px;
+ font-size:15px;
+ margin:6px 0;
+}
+
+.gallery{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:10px;
+ margin-top:20px;
+}
+
+.gallery img,.gallery video{
+ width:100%;
+ border-radius:12px;
+ border:1px solid #168dff;
+}
+
 </style>
 </head>
+
 <body>
+
 <div class="app">
-<header><div><h1>Calculator</h1><div class="sub">Liquid touch • Private vault</div></div><button class="iconbtn" id="settings" aria-label="Vault settings">⚙</button></header>
-<section id="calc">
-<div class="display" id="display"><div id="screen">0</div></div>
-<div class="keys" id="keys">
-<button class="key" data-v="7">7</button><button class="key" data-v="8">8</button><button class="key" data-v="9">9</button><button class="key op" data-v="/">÷</button>
-<button class="key" data-v="4">4</button><button class="key" data-v="5">5</button><button class="key" data-v="6">6</button><button class="key op" data-v="*">×</button>
-<button class="key" data-v="1">1</button><button class="key" data-v="2">2</button><button class="key" data-v="3">3</button><button class="key op" data-v="-">−</button>
-<button class="key op" data-v="C">C</button><button class="key" data-v="0">0</button><button class="key" data-v=".">.</button><button class="key op" data-v="+">+</button>
-<button class="key equal" data-v="=">=</button>
+
+<header>
+<h1>Calculator</h1>
+<span>💧</span>
+</header>
+
+<section id="calculator">
+
+<div id="screen">
+<div id="display">0</div>
+</div>
+
+<div class="keys">
+
+<button onclick="add('7')">7</button>
+<button onclick="add('8')">8</button>
+<button onclick="add('9')">9</button>
+<button class="op" onclick="add('/')">÷</button>
+
+<button onclick="add('4')">4</button>
+<button onclick="add('5')">5</button>
+<button onclick="add('6')">6</button>
+<button class="op" onclick="add('*')">×</button>
+
+<button onclick="add('1')">1</button>
+<button onclick="add('2')">2</button>
+<button onclick="add('3')">3</button>
+<button class="op" onclick="add('-')">−</button>
+
+<button class="op" onclick="clearCalc()">C</button>
+<button onclick="add('0')">0</button>
+<button onclick="add('.')">.</button>
+<button class="op" onclick="add('+')">+</button>
+
+<button class="equal" onclick="calculate()">=</button>
+
 </div>
 </section>
-<section id="vault" class="vault hidden">
-<div class="vaulttop"><h2>🔒 Private Vault</h2><button class="pill" id="lock">Lock</button></div>
-<div class="actions"><button class="action" id="add">＋ Add photos / videos</button><button class="action" id="backup">Export encrypted backup</button></div>
-<input id="picker" type="file" accept="image/*,video/*" multiple hidden>
-<div class="status" id="status">Your files are encrypted on this device.</div>
-<div id="items" class="items"><div class="empty" style="grid-column:1/-1">Your private gallery is empty.</div></div>
-</section>
-<div class="note">Offline-first demo • Files stay on this device</div>
+
+<section id="vault">
+
+<div class="vaulthead">
+<h2>🔐 Private Vault</h2>
+<button class="action" onclick="lockVault()">Lock</button>
 </div>
-<div id="overlay" class="overlay hidden"><div class="modal"><h3 id="mtitle">Set your Vault PIN</h3><p id="mtext"></p><input id="pin" type="password" inputmode="numeric" maxlength="12" autocomplete="off" placeholder="Enter PIN"><div id="extra"></div><div><button class="action" id="primary">Continue</button><button class="action" id="cancel">Cancel</button></div></div></div>
+
+<p>Private Gallery</p>
+
+<button class="action" onclick="document.getElementById('files').click()">
+＋ Add Photos / Videos
+</button>
+
+<input type="file" id="files"
+accept="image/*,video/*" multiple hidden>
+
+<div class="gallery" id="gallery"></div>
+
+</section>
+
+</div>
+
 <script>
-const $=id=>document.getElementById(id);
-let expr="", vaultKey=null, meta=null, db=null, mode="setup", pendingPin="", recoveryText="";
-const enc=new TextEncoder(), dec=new TextDecoder();
-function status(s){$("status").textContent=s}
-function ripple(e){const b=e.currentTarget,r=document.createElement("span"),rect=b.getBoundingClientRect(),size=Math.max(rect.width,rect.height);r.className="ripple";r.style.width=r.style.height=size+"px";r.style.left=(e.clientX-rect.left-size/2)+"px";r.style.top=(e.clientY-rect.top-size/2)+"px";b.appendChild(r);setTimeout(()=>r.remove(),700)}
-document.querySelectorAll(".key").forEach(b=>b.addEventListener("click",e=>{ripple(e);let v=b.dataset.v;if(v==="C"){expr="";$("screen").textContent="0";return}if(v==="="){if(meta && /^\d{6,12}$/.test(expr)){unlockWithPin(expr);expr="";$("screen").textContent="0";return}try{if(!expr||!/^[0-9+\-*/(). ]+$/.test(expr))throw 0;let result=Function('"use strict";return ('+expr+')')();if(!Number.isFinite(result))throw 0;$("screen").textContent=String(result);expr=String(result)}catch{ $("screen").textContent="Error";expr=""}return}expr+=v;$("screen").textContent=expr.slice(-18)}));
-function openModal(m,title,text){mode=m;$("mtitle").textContent=title;$("mtext").textContent=text;$("pin").value="";$("extra").innerHTML="";$("overlay").classList.remove("hidden");$("pin").focus()}
-function closeModal(){$("overlay").classList.add("hidden");$("primary").textContent="Continue";$("pin").maxLength=80}
-function requestSetup(){openModal("setup","Create Vault PIN","Choose a PIN (6–12 digits). This PIN protects the encryption key.");$("pin").type="password";$("pin").maxLength=12}
-$("settings").onclick=async()=>{await initDB();if(meta){openModal("recover","Vault recovery","Enter your full Recovery Key to set a new PIN. Keep it private.");$("pin").type="text";$("pin").maxLength=80}else{requestSetup()}};
-$("cancel").onclick=closeModal;
-async function derive(secret,salt){const base=await crypto.subtle.importKey("raw",enc.encode(secret),"PBKDF2",false,["deriveKey"]);return crypto.subtle.deriveKey({name:"PBKDF2",salt,iterations:600000,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["encrypt","decrypt"])}
-function rand(n){let a=new Uint8Array(n);crypto.getRandomValues(a);return a}
-function b64(a){return btoa(String.fromCharCode(...new Uint8Array(a)))}
-function un64(s){return Uint8Array.from(atob(s),c=>c.charCodeAt(0))}
-async function wrap(key,secret){let salt=rand(16),iv=rand(12),k=await derive(secret,salt),raw=await crypto.subtle.exportKey("raw",key),ct=await crypto.subtle.encrypt({name:"AES-GCM",iv},k,raw);return {salt:b64(salt),iv:b64(iv),ct:b64(ct)}}
-async function unwrap(w,secret){let k=await derive(secret,un64(w.salt));let raw=await crypto.subtle.decrypt({name:"AES-GCM",iv:un64(w.iv)},k,un64(w.ct));return crypto.subtle.importKey("raw",raw,"AES-GCM",false,["encrypt","decrypt"])}
-function tx(store,action){return new Promise((res,rej)=>{let t=db.transaction(store,action);t.oncomplete=()=>res();t.onerror=()=>rej(t.error)})}
-function req(r){return new Promise((res,rej)=>{r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
-async function initDB(){if(db)return;db=await new Promise((res,rej)=>{let r=indexedDB.open("calculator-private-vault",1);r.onupgradeneeded=()=>{let d=r.result;d.createObjectStore("meta");d.createObjectStore("files",{keyPath:"id"})};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});meta=await req(db.transaction("meta").objectStore("meta").get("vault"))}
-async function setup(pin){if(!/^\d{6,12}$/.test(pin))throw Error("Use 6–12 digits for the PIN.");let raw=rand(32),key=await crypto.subtle.importKey("raw",raw,"AES-GCM",false,["encrypt","decrypt"]);let recovery=b64(rand(32));let recoveryDisplay=recovery.match(/.{1,8}/g).join("-");let p=await wrap(key,pin),r=await wrap(key,recovery);meta={pin:p,recovery:r,created:Date.now()};await req(db.transaction("meta","readwrite").objectStore("meta").put(meta,"vault"));vaultKey=key;recoveryText=recoveryDisplay;closeModal();openModal("showkey","Save your Recovery Key","Write this key down and keep it somewhere private. Anyone with it can recover your vault.");$("extra").innerHTML='<p class="warning" style="word-break:break-all;letter-spacing:1px">'+recoveryDisplay+'</p><button class="action" id="copykey">Copy key</button>'; $("copykey").onclick=()=>navigator.clipboard?.writeText(recoveryDisplay);$("primary").textContent="I saved it"; }
-async function unlockWithPin(pin){try{await initDB();if(!meta){openModal("setup","Create Vault PIN","Choose a PIN (6–12 digits).");return}vaultKey=await unwrap(meta.pin,pin);showVault()}catch{alert("Incorrect PIN.");}}
-async function recover(keyText,newPin){let clean=keyText.replaceAll("-","").trim();if(!/^\d{6,12}$/.test(newPin))throw Error("New PIN must be 6–12 digits.");let key=await unwrap(meta.recovery,clean);meta.pin=await wrap(key,newPin);await req(db.transaction("meta","readwrite").objectStore("meta").put(meta,"vault"));vaultKey=key;showVault()}
-$("primary").onclick=async()=>{let v=$("pin").value;try{if(mode==="setup"){await setup(v);return}if(mode==="showkey"){closeModal();$("primary").textContent="Continue";return}if(mode==="recover"){let k=v;let np=prompt("Enter a new 6–12 digit PIN");if(np===null)return;await recover(k,np);closeModal();return}}catch(e){alert(e.message||"Could not continue. Check the PIN or Recovery Key.")}};
-async function encryptFile(file){let iv=rand(12),data=await file.arrayBuffer(),ct=await crypto.subtle.encrypt({name:"AES-GCM",iv},vaultKey,data);return {id:crypto.randomUUID(),name:file.name,type:file.type||"application/octet-stream",size:file.size,iv:b64(iv),data:ct,added:Date.now()}}
-async function decryptFile(item){return new Blob([await crypto.subtle.decrypt({name:"AES-GCM",iv:un64(item.iv)},vaultKey,item.data)],{type:item.type})}
-async function showVault(){$("calc").classList.add("hidden");$("vault").classList.remove("hidden");await renderFiles()}
-$("lock").onclick=lockVault;function lockVault(){vaultKey=null;$("vault").classList.add("hidden");$("calc").classList.remove("hidden");expr="";$("screen").textContent="0";$("items").innerHTML='<div class="empty" style="grid-column:1/-1">Vault locked.</div>'}
-document.addEventListener("visibilitychange",()=>{if(document.hidden&&vaultKey)lockVault()});
-$("add").onclick=()=>$("picker").click();
-$("picker").onchange=async e=>{if(!vaultKey)return;let files=[...e.target.files];status("Encrypting files…");try{let store=db.transaction("files","readwrite").objectStore("files");for(let f of files){let item=await encryptFile(f);store.put(item)}await tx("files","readwrite");status(files.length+" file(s) encrypted on this device.");await renderFiles()}catch(err){status("Could not save files: "+err.message)}e.target.value=""};
-async function renderFiles(){let all=await req(db.transaction("files").objectStore("files").getAll());$("items").innerHTML="";if(!all.length){$("items").innerHTML='<div class="empty" style="grid-column:1/-1">Your private gallery is empty.</div>';return}for(let it of all){let blob=await decryptFile(it),url=URL.createObjectURL(blob),box=document.createElement("div");box.className="item";let media=document.createElement(it.type.startsWith("video/")?"video":"img");media.src=url;if(media.tagName==="VIDEO")media.controls=true;let name=document.createElement("div");name.className="fname";name.textContent=it.name;let del=document.createElement("button");del.className="del";del.textContent="×";del.onclick=async()=>{if(confirm("Delete this encrypted file?")){await req(db.transaction("files","readwrite").objectStore("files").delete(it.id));URL.revokeObjectURL(url);renderFiles()}};box.append(media,name,del);$("items").append(box)}}
-$("backup").onclick=async()=>{let files=await req(db.transaction("files").objectStore("files").getAll());let payload={format:"calculator-vault-backup-v1",meta,files:files.map(f=>({...f,data:b64(f.data)}))};let blob=new Blob([JSON.stringify(payload)],{type:"application/octet-stream"}),a=document.createElement("a"),url=URL.createObjectURL(blob);a.href=url;a.download="calculator-vault-encrypted-backup.cvault";a.click();URL.revokeObjectURL(url);status("Encrypted backup exported. Keep it private.")};
-(async()=>{try{await initDB()}catch(e){alert("Browser storage is unavailable. Open this page in Chrome or Acode preview.")}})();
+let expression="";
+let secret="123456";
+let unlocked=false;
+let urls=[];
+
+function add(value){
+ expression+=value;
+ document.getElementById("display").innerText=expression;
+}
+
+function clearCalc(){
+ expression="";
+ document.getElementById("display").innerText="0";
+}
+
+function calculate(){
+
+ if(expression===secret){
+  unlocked=true;
+  document.getElementById("calculator").style.display="none";
+  document.getElementById("vault").style.display="block";
+  expression="";
+  return;
+ }
+
+ try{
+  if(!/^[0-9+\-*/.() ]+$/.test(expression))
+   throw Error();
+
+  let result=Function(
+   '"use strict";return ('+expression+')'
+  )();
+
+  if(!Number.isFinite(result))throw Error();
+
+  document.getElementById("display").innerText=result;
+  expression=String(result);
+
+ }catch{
+  expression="";
+  document.getElementById("display").innerText="Error";
+ }
+}
+
+document.querySelectorAll("button").forEach(button=>{
+ button.addEventListener("click",e=>{
+  let r=document.createElement("span");
+  r.className="ripple";
+  let rect=button.getBoundingClientRect();
+  let size=Math.max(rect.width,rect.height);
+  r.style.width=r.style.height=size+"px";
+  r.style.left=(e.clientX-rect.left-size/2)+"px";
+  r.style.top=(e.clientY-rect.top-size/2)+"px";
+  button.appendChild(r);
+  setTimeout(()=>r.remove(),700);
+ });
+});
+
+document.getElementById("files").onchange=e=>{
+
+ if(!unlocked)return;
+
+ [...e.target.files].forEach(file=>{
+
+  let url=URL.createObjectURL(file);
+  urls.push(url);
+
+  let element=document.createElement(
+   file.type.startsWith("video/")?"video":"img"
+  );
+
+  element.src=url;
+
+  if(element.tagName==="VIDEO")
+   element.controls=true;
+
+  document.getElementById("gallery").appendChild(element);
+
+ });
+};
+
+function lockVault(){
+
+ unlocked=false;
+
+ urls.forEach(url=>URL.revokeObjectURL(url));
+ urls=[];
+
+ document.getElementById("gallery").innerHTML="";
+ document.getElementById("vault").style.display="none";
+ document.getElementById("calculator").style.display="block";
+
+ clearCalc();
+}
+
+// PWA service worker
+if("serviceWorker" in navigator){
+ window.addEventListener("load",()=>{
+  navigator.serviceWorker.register("./sw.js")
+   .catch(console.error);
+ });
+}
 </script>
-</body></html>
+
+</body>
+</html>
